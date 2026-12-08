@@ -122,6 +122,15 @@ references:
   (FuseAlign) and 31.84 (Qwen3-FA).
 - Boundaries off by more than 300 ms: Buckeye 0.40% (FuseAlign) vs 2.67% (Qwen3-FA), AMI-silver 13.44% vs 24.13%.
 
+Two public benchmarks also score this package (`fc17172`) against hand-labelled word boundaries:
+
+- [FA-Bench](https://github.com/olewave/fa-bench), Olewave's benchmark of word and phone timestamps on TIMIT and
+  Buckeye, clean and under reverb, noise, music and babble. Current standings are on the
+  [FA-Bench leaderboard](https://olewave.com/en/leaderboard/fa-bench).
+- The [Nyra Speech Timing Benchmark](https://github.com/nyrahealth/nyra_speech_timing_benchmark), word timestamp
+  accuracy and speed on conversational (Buckeye), stuttered (FluencyBank) and noisy read speech (TIMIT); its
+  leaderboard is in the repo's README.
+
 ## Performance
 
 - Clips and long-form chunks are stable-sorted by length and forwarded in padded groups of at most
