@@ -98,7 +98,7 @@ FuseAlign / Qwen3-FA; lower is better.
 | --- | ---: | ---: | ---: | ---: |
 | TIMIT | 51.74 / 63.88 | 7.92 / 20.17 | 0.01 / 0.04 | 18.39 / 24.46 |
 | Buckeye | 46.28 / 67.54 | 7.23 / 24.60 | 0.40 / 2.67 | 27.32 / 125.46 |
-| [Buckeye AlignBench-like](https://huggingface.co/datasets/Zyphra/buckeye-alignbench) | 49.90 / 74.85 | 11.40 / 38.60 | 0.72 / 6.06 | 25.76 / 286.25 |
+| [Buckeye AlignBench-like](https://huggingface.co/datasets/Zyphra/buckeye-alignbench) | 52.38 / 77.39 | 13.71 / 43.68 | 1.57 / 10.10 | 53.87 / 1009.48 |
 | AMI-silver | 61.29 / 84.57 | 34.22 / 58.22 | 13.44 / 24.13 | 132.85 / 230.22 |
 | TIMIT-long | 51.77 / 63.54 | 8.21 / 20.04 | 0.01 / 0.05 | 18.39 / 24.16 |
 | BZNSYP Mandarin (gold) | 31.90 / 66.64 | 15.44 / 28.04 | 0.07 / 0.01 | 21.06 / 24.76 |
@@ -119,9 +119,12 @@ FuseAlign / Qwen3-FA; lower is better.
 - Qwen3-FA ran through qwen-asr 0.0.6's `Qwen3ForcedAligner.align` in bf16, one whole clip per call (all under its
   180 s limit), on the words joined by spaces. A word spans the units qwen-asr cut from it (CJK characters, Japanese
   and Korean sub-words). Its boundaries fall on an 80 ms grid.
-- Buckeye AlignBench-like: 300 synthetic clips (3.66 h, 39,205 reference tokens) spliced from Buckeye speech
-  (Pitt et al., 2007, Ohio State University) with one or two speakers, noise, reverb, telephone and clipping, and
-  spoken numbers merged into written tokens. It approximates the paper's AlignBench set; it is not the original.
+- Buckeye AlignBench-like: 300 synthetic clips (3.89 h, 43,467 reference tokens) spliced from VAD-cleaned Buckeye
+  turns (Pitt et al., 2007, Ohio State University) with one or two speakers, stratified recording conditions (75 clean
+  and 45 each of noise, reverb, noise+reverb, telephone and clipping), spoken numbers merged into written tokens, and
+  a controlled absent-word split (`perturbed_*`: 4.36% absent words; FuseAlign 15.16% >50 ms, 96.29% precision,
+  98.98% recall, 16.46% absent-word TN rate vs Qwen3-FA 46.22% >50 ms, 0.00% TN rate). It approximates the paper's
+  AlignBench set; it is not the original.
 - FLEURS references are Montreal Forced Aligner output, not hand labels; BZNSYP's are hand-labelled.
 - Seoul Corpus: spontaneous interviews of 40 speakers with hand-corrected word boundaries. Clips are the
   interviewee's turns, split at interviewer speech, unintelligible or redacted spans and laughed words, and packed
@@ -138,10 +141,10 @@ is FuseAlign / Qwen3-FA; a higher % and a lower mean are better.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | TIMIT | 23.36 / 29.74 | 24.59 / 20.59 | 60.82 / 51.00 | 93.37 / 84.07 | 99.43 / 98.28 |
 | Buckeye | 37.41 / 155.31 | 26.22 / 21.65 | 63.09 / 52.19 | 92.47 / 83.70 | 98.54 / 94.98 |
-| [Buckeye AlignBench-like](https://huggingface.co/datasets/Zyphra/buckeye-alignbench) | 31.38 / 297.83 | 25.67 / 19.05 | 62.01 / 45.13 | 90.83 / 74.65 | 97.68 / 88.63 |
+| [Buckeye AlignBench-like](https://huggingface.co/datasets/Zyphra/buckeye-alignbench) | 51.07 / 1019.52 | 25.43 / 17.74 | 60.57 / 42.02 | 89.44 / 69.78 | 96.65 / 83.86 |
 
 The clips are those of the table above: all 6,300 TIMIT utterances (54,387 words), which MFA 3.0 also uses,
-2,478 Buckeye clips (145,762 words) and the 300 Buckeye AlignBench-like clips (39,205 tokens). MFA 3.0 cuts its own
+2,478 Buckeye clips (145,762 words) and the 300 Buckeye AlignBench-like clips (43,467 tokens). MFA 3.0 cuts its own
 Buckeye utterances at 300 ms pauses and drops those with unknown or cut-off words, so its Buckeye numbers are not on
 the same clips.
 
