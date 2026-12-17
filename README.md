@@ -91,26 +91,41 @@ follows the paper: a 12-layer, 1024-wide joint transformer over 32 ms audio patc
 Against [Qwen3-ForcedAligner-0.6B](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B) on the same clips,
 transcripts and references, with the paper's metrics. A boundary's asymmetric error is the speech it cuts from its
 word or takes from a neighbour; time inside an adjacent pause costs nothing. "% >t ms" is the % of words with either
-boundary's asymmetric error above t ms; "Mean asym." averages that error over all boundaries. Each cell is
-FuseAlign / Qwen3-FA; lower is better.
+boundary's asymmetric error above t ms; "Mean asym." averages that error over all boundaries. Lower is better (bold =
+better per corpus).
 
-| Corpus | % >25 ms | % >50 ms | % >300 ms | Mean asym. (ms) |
-| --- | ---: | ---: | ---: | ---: |
-| TIMIT | 51.74 / 63.88 | 7.92 / 20.17 | 0.01 / 0.04 | 18.39 / 24.46 |
-| Buckeye | 46.28 / 67.54 | 7.23 / 24.60 | 0.40 / 2.67 | 27.32 / 125.46 |
-| [Buckeye AlignBench-like](https://huggingface.co/datasets/Zyphra/buckeye-alignbench) | 52.38 / 77.39 | 13.71 / 43.68 | 1.57 / 10.10 | 53.87 / 1009.48 |
-| AMI-silver | 61.29 / 84.57 | 34.22 / 58.22 | 13.44 / 24.13 | 132.85 / 230.22 |
-| TIMIT-long | 51.77 / 63.54 | 8.21 / 20.04 | 0.01 / 0.05 | 18.39 / 24.16 |
-| BZNSYP Mandarin (gold) | 31.90 / 66.64 | 15.44 / 28.04 | 0.07 / 0.01 | 21.06 / 24.76 |
-| Seoul Corpus Korean (gold) | 48.07 / 70.89 | 22.43 / 33.58 | 1.99 / 2.19 | 29.02 / 38.75 |
-| FLEURS Mandarin | 49.49 / 60.67 | 17.97 / 11.06 | 1.32 / 0.96 | 29.17 / 26.95 |
-| FLEURS Japanese | 38.65 / 61.49 | 13.34 / 8.38 | 0.64 / 0.59 | 20.82 / 23.38 |
-| FLEURS Korean | 34.83 / 59.39 | 7.80 / 11.53 | 0.22 / 1.23 | 15.74 / 24.12 |
-| FLEURS Spanish | 46.68 / 61.92 | 15.43 / 11.71 | 0.78 / 1.32 | 23.45 / 26.57 |
-| FLEURS Portuguese | 52.70 / 61.83 | 9.20 / 10.24 | 0.38 / 0.65 | 37.13 / 24.04 |
-| FLEURS French | 55.10 / 63.00 | 13.34 / 12.35 | 0.67 / 0.67 | 24.60 / 25.50 |
-| FLEURS German | 50.11 / 63.76 | 13.99 / 13.91 | 0.81 / 0.90 | 25.58 / 28.85 |
-| FLEURS Russian | 40.86 / 62.05 | 10.60 / 11.18 | 0.19 / 0.31 | 18.34 / 22.63 |
+| Corpus | Model | % >25 ms | % >50 ms | % >300 ms | Mean asym. (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| TIMIT | FuseAlign | **51.74** | **7.92** | **0.01** | **18.39** |
+| | Qwen3-FA | 63.88 | 20.17 | 0.04 | 24.46 |
+| Buckeye | FuseAlign | **46.28** | **7.23** | **0.40** | **27.32** |
+| | Qwen3-FA | 67.54 | 24.60 | 2.67 | 125.46 |
+| [Buckeye AlignBench-like](https://huggingface.co/datasets/Zyphra/buckeye-alignbench) | FuseAlign | **52.38** | **13.71** | **1.57** | **53.87** |
+| | Qwen3-FA | 77.39 | 43.68 | 10.10 | 1009.48 |
+| AMI-silver | FuseAlign | **61.29** | **34.22** | **13.44** | **132.85** |
+| | Qwen3-FA | 84.57 | 58.22 | 24.13 | 230.22 |
+| TIMIT-long | FuseAlign | **51.77** | **8.21** | **0.01** | **18.39** |
+| | Qwen3-FA | 63.54 | 20.04 | 0.05 | 24.16 |
+| BZNSYP Mandarin (gold) | FuseAlign | **31.90** | **15.44** | 0.07 | **21.06** |
+| | Qwen3-FA | 66.64 | 28.04 | **0.01** | 24.76 |
+| Seoul Corpus Korean (gold) | FuseAlign | **48.07** | **22.43** | **1.99** | **29.02** |
+| | Qwen3-FA | 70.89 | 33.58 | 2.19 | 38.75 |
+| FLEURS Mandarin | FuseAlign | **49.49** | 17.97 | 1.32 | 29.17 |
+| | Qwen3-FA | 60.67 | **11.06** | **0.96** | **26.95** |
+| FLEURS Japanese | FuseAlign | **38.65** | 13.34 | 0.64 | **20.82** |
+| | Qwen3-FA | 61.49 | **8.38** | **0.59** | 23.38 |
+| FLEURS Korean | FuseAlign | **34.83** | **7.80** | **0.22** | **15.74** |
+| | Qwen3-FA | 59.39 | 11.53 | 1.23 | 24.12 |
+| FLEURS Spanish | FuseAlign | **46.68** | 15.43 | **0.78** | **23.45** |
+| | Qwen3-FA | 61.92 | **11.71** | 1.32 | 26.57 |
+| FLEURS Portuguese | FuseAlign | **52.70** | **9.20** | **0.38** | 37.13 |
+| | Qwen3-FA | 61.83 | 10.24 | 0.65 | **24.04** |
+| FLEURS French | FuseAlign | **55.10** | 13.34 | **0.67** | **24.60** |
+| | Qwen3-FA | 63.00 | **12.35** | **0.67** | 25.50 |
+| FLEURS German | FuseAlign | **50.11** | 13.99 | **0.81** | **25.58** |
+| | Qwen3-FA | 63.76 | **13.91** | 0.90 | 28.85 |
+| FLEURS Russian | FuseAlign | **40.86** | **10.60** | **0.19** | **18.34** |
+| | Qwen3-FA | 62.05 | 11.18 | 0.31 | 22.63 |
 
 - Every reference word is scored; a word a system leaves unplaced gets the fallback interval described under
   [Output fields](#output-fields).
@@ -134,14 +149,17 @@ FuseAlign / Qwen3-FA; lower is better.
 
 The word metrics of MFA 3.0 ([McAuliffe et al., 2026](https://arxiv.org/abs/2606.18466), after Rousso et al., 2024)
 on the same TIMIT, Buckeye and Buckeye AlignBench-like predictions: the % of word starts within t ms of the reference
-start, and the mean absolute start error. Ends are not scored, and time in a pause counts like any other. Each cell
-is FuseAlign / Qwen3-FA; a higher % and a lower mean are better.
+start, and the mean absolute start error. Ends are not scored, and time in a pause counts like any other. Higher % and
+lower mean error are better (bold = better per corpus).
 
-| Corpus | Mean start error (ms) | ≤10 ms | ≤25 ms | ≤50 ms | ≤100 ms |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| TIMIT | 23.36 / 29.74 | 24.59 / 20.59 | 60.82 / 51.00 | 93.37 / 84.07 | 99.43 / 98.28 |
-| Buckeye | 37.41 / 155.31 | 26.22 / 21.65 | 63.09 / 52.19 | 92.47 / 83.70 | 98.54 / 94.98 |
-| [Buckeye AlignBench-like](https://huggingface.co/datasets/Zyphra/buckeye-alignbench) | 51.07 / 1019.52 | 25.43 / 17.74 | 60.57 / 42.02 | 89.44 / 69.78 | 96.65 / 83.86 |
+| Corpus | Model | Mean start error (ms) | ≤10 ms | ≤25 ms | ≤50 ms | ≤100 ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| TIMIT | FuseAlign | **23.36** | **24.59** | **60.82** | **93.37** | **99.43** |
+| | Qwen3-FA | 29.74 | 20.59 | 51.00 | 84.07 | 98.28 |
+| Buckeye | FuseAlign | **37.41** | **26.22** | **63.09** | **92.47** | **98.54** |
+| | Qwen3-FA | 155.31 | 21.65 | 52.19 | 83.70 | 94.98 |
+| [Buckeye AlignBench-like](https://huggingface.co/datasets/Zyphra/buckeye-alignbench) | FuseAlign | **51.07** | **25.43** | **60.57** | **89.44** | **96.65** |
+| | Qwen3-FA | 1019.52 | 17.74 | 42.02 | 69.78 | 83.86 |
 
 The clips are those of the table above: all 6,300 TIMIT utterances (54,387 words), which MFA 3.0 also uses,
 2,478 Buckeye clips (145,762 words) and the 300 Buckeye AlignBench-like clips (43,467 tokens). MFA 3.0 cuts its own
