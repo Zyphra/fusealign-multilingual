@@ -51,7 +51,8 @@ def main() -> None:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--inputs", type=Path, help="input rows; run the Python package on them")
     source.add_argument("--reference", type=Path, help="stored predictions to compare with")
-    parser.add_argument("--checkpoint", help="fusealign-hub/1 safetensors (default: download from Zyphra/fusealign)")
+    parser.add_argument("--checkpoint",
+                        help="fusealign-hub/1 safetensors (default: download from Zyphra/zyphra-fusealign-v2)")
     parser.add_argument("--device", help="Python device (default: cuda if available)")
     parser.add_argument("--save-python", type=Path, help="write the Python predictions here")
     args = parser.parse_args()

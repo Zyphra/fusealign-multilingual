@@ -1,7 +1,7 @@
 """Bundle a FuseAlign export and its Dia text encoder into one fusealign-hub safetensors file.
 
     uv run python scripts/build_checkpoint.py --export path/to/step_N.pt \
-        --out dist/<name>.safetensors [--push Zyphra/fusealign]
+        --out dist/<name>.safetensors [--push Zyphra/zyphra-fusealign-v2]
 
 The export is a ``torch.save`` dict with ``step``, ``model`` and ``model_args`` (from the training
 code, not part of this repo). The FuseAlign weights stay fp32; the 98 Dia encoder tensors (from

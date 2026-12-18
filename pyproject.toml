@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fusealign-hub"
-version = "0.1.0"
-description = "FuseAlign word-level forced aligner (multilingual noisy student, step 60000) for torch.hub"
+version = "0.2.0"
+description = "FuseAlign word-level forced aligner (multilingual v2) for torch.hub"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -16,7 +16,7 @@ dependencies = ["torch>=2.5", "torchaudio>=2.5", "transformers>=4.57", "safetens
 
 [project.urls]
 Repository = "https://github.com/Zyphra/fusealign-multilingual"
-Weights = "https://huggingface.co/Zyphra/fusealign"
+Weights = "https://huggingface.co/Zyphra/zyphra-fusealign-v2"
 Paper = "https://arxiv.org/abs/2609.33650"
 
 [dependency-groups]
